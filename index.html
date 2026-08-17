@@ -1,243 +1,766 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Ilnur Umirbayev — Node.js / NestJS Backend Engineer</title>
-<meta name="description" content="Backend engineer specialising in Node.js, NestJS, PostgreSQL, Redis and RabbitMQ. Author of uz-pay-sdk, a unified payment SDK for Uzbekistan. Available for remote contracts worldwide." />
-<meta name="author" content="Ilnur Umirbayev" />
-<meta property="og:title" content="Ilnur Umirbayev — Node.js / NestJS Backend Engineer" />
-<meta property="og:description" content="Payment integrations, event-driven microservices and high-throughput APIs. Remote, UTC+5." />
-<meta property="og:type" content="website" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<style>
-:root{
-  --bg:#0a0e13; --bg2:#0d131b; --card:#111924; --line:#1d2836;
-  --txt:#e7eef6; --mut:#8da0b6; --acc:#2dd4a7; --acc2:#5eb3f6;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);line-height:1.65;
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:50;background:rgba(10,14,19,.82);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{font-weight:700;letter-spacing:-.02em;font-size:15px}
-.logo span{color:var(--acc)}
-.nav-links{display:flex;gap:26px;font-size:14px}
-.nav-links a{color:var(--mut);transition:color .2s}
-.nav-links a:hover,.nav-links a.on{color:var(--txt)}
-.nav-cta{font-size:13px;border:1px solid var(--acc);color:var(--acc);
-  padding:7px 14px;border-radius:6px;transition:.2s}
-.nav-cta:hover{background:var(--acc);color:#04120d}
-.hero{padding:92px 0 64px;border-bottom:1px solid var(--line)}
-.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
-h1{font-size:clamp(38px,6vw,62px);line-height:1.05;letter-spacing:-.035em;font-weight:800}
-.role{font-size:clamp(19px,2.6vw,26px);color:var(--acc2);margin-top:12px;font-weight:600;letter-spacing:-.01em}
-.lead{color:var(--mut);font-size:17px;max-width:660px;margin-top:20px}
-.lead b{color:var(--txt);font-weight:600}
-.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
-.badge{font-size:12.5px;color:var(--mut);border:1px solid var(--line);
-  background:var(--bg2);padding:6px 12px;border-radius:999px}
-.badge.live{color:var(--acc);border-color:rgba(45,212,167,.35)}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);
-  margin-right:7px;box-shadow:0 0 0 3px rgba(45,212,167,.18)}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{font-size:14px;font-weight:600;padding:11px 20px;border-radius:8px;
-  border:1px solid var(--line);background:var(--card);transition:.2s}
-.btn:hover{border-color:var(--mut);transform:translateY(-1px)}
-.btn.primary{background:var(--acc);color:#04120d;border-color:var(--acc)}
-.btn.primary:hover{background:#4ae3bb}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
-  border-bottom:1px solid var(--line)}
-.stat{background:var(--bg);padding:26px 22px}
-.stats{padding-inline:max(24px,calc((100% - 1060px) / 2 + 24px))}
-.stat:first-child{padding-left:0}
-.stats{background:var(--bg);gap:0}
-.stat+.stat{border-left:1px solid var(--line)}
-.stat b{display:block;font-size:27px;font-weight:800;letter-spacing:-.03em;color:var(--acc)}
-.stat span{font-size:12.5px;color:var(--mut);display:block;margin-top:4px}
-section{padding:74px 0;border-bottom:1px solid var(--line)}
-.shead{display:flex;align-items:baseline;gap:14px;margin-bottom:34px}
-.shead i{font-style:normal;font-size:13px;color:var(--acc);font-family:ui-monospace,Menlo,monospace}
-.shead h2{font-size:27px;letter-spacing:-.03em;font-weight:700}
-.about p{color:var(--mut);max-width:780px;margin-bottom:16px}
-.about b{color:var(--txt);font-weight:600}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:20px}
-.card h3{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--acc2);margin-bottom:12px}
-.card p{color:var(--mut);font-size:14.5px}
-.tags{display:flex;flex-wrap:wrap;gap:7px}
-.tag{font-size:12.5px;color:var(--mut);background:var(--bg2);border:1px solid var(--line);
-  padding:4px 10px;border-radius:5px;font-family:ui-monospace,Menlo,monospace}
-.case{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:28px;margin-bottom:20px}
-.case-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start}
-.case h3{font-size:21px;letter-spacing:-.02em}
-.case .sub{color:var(--acc);font-size:13px;margin-top:5px;font-family:ui-monospace,Menlo,monospace}
-.pill{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;padding:5px 11px;
-  border-radius:999px;border:1px solid rgba(45,212,167,.35);color:var(--acc);white-space:nowrap}
-.blk{margin-top:20px}
-.blk h4{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
-.blk p{color:var(--mut);font-size:15px}
-ul.dots{list-style:none;color:var(--mut);font-size:15px}
-ul.dots li{position:relative;padding-left:19px;margin-bottom:7px}
-ul.dots li:before{content:'▸';position:absolute;left:0;color:var(--acc)}
-ul.dots b{color:var(--txt);font-weight:600}
-pre.diagram{background:#070b0f;border:1px solid var(--line);border-radius:9px;padding:18px;
-  overflow-x:auto;font-size:12.5px;line-height:1.55;color:var(--acc2);
-  font-family:ui-monospace,Menlo,Consolas,monospace}
-.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
-.res div{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:14px}
-.res b{display:block;color:var(--acc);font-size:20px;font-weight:800}
-.res span{font-size:12px;color:var(--mut)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.links a{font-size:13px;font-weight:600;color:var(--acc2);border:1px solid var(--line);
-  padding:8px 14px;border-radius:7px;transition:.2s}
-.links a:hover{border-color:var(--acc2)}
-.tl{border-left:1px solid var(--line);padding-left:26px}
-.job{position:relative;padding-bottom:34px}
-.job:last-child{padding-bottom:0}
-.job:before{content:'';position:absolute;left:-31px;top:7px;width:9px;height:9px;
-  border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(45,212,167,.15)}
-.job .when{font-size:12.5px;color:var(--acc);font-family:ui-monospace,Menlo,monospace}
-.job h3{font-size:18px;margin-top:5px}
-.job .co{color:var(--mut);font-size:14.5px;margin-bottom:10px}
-.job .co b{color:var(--txt)}
-.contact{text-align:center;padding:84px 0}
-.contact h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;margin-bottom:14px}
-.contact p{color:var(--mut);max-width:520px;margin:0 auto 28px}
-.cinfo{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:14px}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px;
-  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media(max-width:860px){
-  .grid3,.stats{grid-template-columns:repeat(2,1fr)}
-  .nav-links{display:none}
-  .res{grid-template-columns:1fr}
-  .hero{padding:60px 0 48px}
-}
-@media(max-width:520px){.stats{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<nav>
-  <div class="wrap">
-    <a class="logo" href="#top">ilnur<span>.dev</span></a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#stack">Stack</a>
-      <a href="#work">Case studies</a>
-      <a href="#experience">Experience</a>
-      <a href="#opensource">Open source</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ilnur Umirbayev — Node.js / NestJS Backend Engineer</title>
+    <meta
+      name="description"
+      content="Backend engineer specialising in Node.js, NestJS, PostgreSQL, Redis and RabbitMQ. Author of uz-pay-sdk, a unified payment SDK for Uzbekistan. Available for remote contracts worldwide."
+    />
+    <meta name="author" content="Ilnur Umirbayev" />
+    <meta
+      property="og:title"
+      content="Ilnur Umirbayev — Node.js / NestJS Backend Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Payment integrations, event-driven microservices and high-throughput APIs. Remote, UTC+5."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0e13;
+        --bg2: #0d131b;
+        --card: #111924;
+        --line: #1d2836;
+        --txt: #e7eef6;
+        --mut: #8da0b6;
+        --acc: #2dd4a7;
+        --acc2: #5eb3f6;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--txt);
+        line-height: 1.65;
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .wrap {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(10, 14, 19, 0.82);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      nav .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 62px;
+      }
+      .logo {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-size: 15px;
+      }
+      .logo span {
+        color: var(--acc);
+      }
+      .nav-links {
+        display: flex;
+        gap: 26px;
+        font-size: 14px;
+      }
+      .nav-links a {
+        color: var(--mut);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.on {
+        color: var(--txt);
+      }
+      .nav-cta {
+        font-size: 13px;
+        border: 1px solid var(--acc);
+        color: var(--acc);
+        padding: 7px 14px;
+        border-radius: 6px;
+        transition: 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--acc);
+        color: #04120d;
+      }
+      .hero {
+        padding: 92px 0 64px;
+        border-bottom: 1px solid var(--line);
+      }
+      .kicker {
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--acc);
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: clamp(38px, 6vw, 62px);
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+        font-weight: 800;
+      }
+      .role {
+        font-size: clamp(19px, 2.6vw, 26px);
+        color: var(--acc2);
+        margin-top: 12px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .lead {
+        color: var(--mut);
+        font-size: 17px;
+        max-width: 660px;
+        margin-top: 20px;
+      }
+      .lead b {
+        color: var(--txt);
+        font-weight: 600;
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 26px;
+      }
+      .badge {
+        font-size: 12.5px;
+        color: var(--mut);
+        border: 1px solid var(--line);
+        background: var(--bg2);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .badge.live {
+        color: var(--acc);
+        border-color: rgba(45, 212, 167, 0.35);
+      }
+      .dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--acc);
+        margin-right: 7px;
+        box-shadow: 0 0 0 3px rgba(45, 212, 167, 0.18);
+      }
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .btn {
+        font-size: 14px;
+        font-weight: 600;
+        padding: 11px 20px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        transition: 0.2s;
+      }
+      .btn:hover {
+        border-color: var(--mut);
+        transform: translateY(-1px);
+      }
+      .btn.primary {
+        background: var(--acc);
+        color: #04120d;
+        border-color: var(--acc);
+      }
+      .btn.primary:hover {
+        background: #4ae3bb;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .stat {
+        background: var(--bg);
+        padding: 26px 22px;
+      }
+      .stats {
+        padding-inline: max(24px, calc((100% - 1060px) / 2 + 24px));
+      }
+      .stat:first-child {
+        padding-left: 0;
+      }
+      .stats {
+        background: var(--bg);
+        gap: 0;
+      }
+      .stat + .stat {
+        border-left: 1px solid var(--line);
+      }
+      .stat b {
+        display: block;
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--acc);
+      }
+      .stat span {
+        font-size: 12.5px;
+        color: var(--mut);
+        display: block;
+        margin-top: 4px;
+      }
+      section {
+        padding: 74px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .shead {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 34px;
+      }
+      .shead i {
+        font-style: normal;
+        font-size: 13px;
+        color: var(--acc);
+        font-family: ui-monospace, Menlo, monospace;
+      }
+      .shead h2 {
+        font-size: 27px;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+      }
+      .about p {
+        color: var(--mut);
+        max-width: 780px;
+        margin-bottom: 16px;
+      }
+      .about b {
+        color: var(--txt);
+        font-weight: 600;
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 20px;
+      }
+      .card h3 {
+        font-size: 13px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--acc2);
+        margin-bottom: 12px;
+      }
+      .card p {
+        color: var(--mut);
+        font-size: 14.5px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .tag {
+        font-size: 12.5px;
+        color: var(--mut);
+        background: var(--bg2);
+        border: 1px solid var(--line);
+        padding: 4px 10px;
+        border-radius: 5px;
+        font-family: ui-monospace, Menlo, monospace;
+      }
+      .case {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 28px;
+        margin-bottom: 20px;
+      }
+      .case-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      .case h3 {
+        font-size: 21px;
+        letter-spacing: -0.02em;
+      }
+      .case .sub {
+        color: var(--acc);
+        font-size: 13px;
+        margin-top: 5px;
+        font-family: ui-monospace, Menlo, monospace;
+      }
+      .pill {
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(45, 212, 167, 0.35);
+        color: var(--acc);
+        white-space: nowrap;
+      }
+      .blk {
+        margin-top: 20px;
+      }
+      .blk h4 {
+        font-size: 11.5px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--mut);
+        margin-bottom: 8px;
+      }
+      .blk p {
+        color: var(--mut);
+        font-size: 15px;
+      }
+      ul.dots {
+        list-style: none;
+        color: var(--mut);
+        font-size: 15px;
+      }
+      ul.dots li {
+        position: relative;
+        padding-left: 19px;
+        margin-bottom: 7px;
+      }
+      ul.dots li:before {
+        content: "▸";
+        position: absolute;
+        left: 0;
+        color: var(--acc);
+      }
+      ul.dots b {
+        color: var(--txt);
+        font-weight: 600;
+      }
+      pre.diagram {
+        background: #070b0f;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 18px;
+        overflow-x: auto;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--acc2);
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+      }
+      .res {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .res div {
+        background: var(--bg2);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 14px;
+      }
+      .res b {
+        display: block;
+        color: var(--acc);
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .res span {
+        font-size: 12px;
+        color: var(--mut);
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .links a {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--acc2);
+        border: 1px solid var(--line);
+        padding: 8px 14px;
+        border-radius: 7px;
+        transition: 0.2s;
+      }
+      .links a:hover {
+        border-color: var(--acc2);
+      }
+      .tl {
+        border-left: 1px solid var(--line);
+        padding-left: 26px;
+      }
+      .job {
+        position: relative;
+        padding-bottom: 34px;
+      }
+      .job:last-child {
+        padding-bottom: 0;
+      }
+      .job:before {
+        content: "";
+        position: absolute;
+        left: -31px;
+        top: 7px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--acc);
+        box-shadow: 0 0 0 4px rgba(45, 212, 167, 0.15);
+      }
+      .job .when {
+        font-size: 12.5px;
+        color: var(--acc);
+        font-family: ui-monospace, Menlo, monospace;
+      }
+      .job h3 {
+        font-size: 18px;
+        margin-top: 5px;
+      }
+      .job .co {
+        color: var(--mut);
+        font-size: 14.5px;
+        margin-bottom: 10px;
+      }
+      .job .co b {
+        color: var(--txt);
+      }
+      .contact {
+        text-align: center;
+        padding: 84px 0;
+      }
+      .contact h2 {
+        font-size: clamp(28px, 4vw, 40px);
+        letter-spacing: -0.03em;
+        margin-bottom: 14px;
+      }
+      .contact p {
+        color: var(--mut);
+        max-width: 520px;
+        margin: 0 auto 28px;
+      }
+      .cinfo {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        font-size: 14px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 26px 0;
+        color: var(--mut);
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 860px) {
+        .grid3,
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .nav-links {
+          display: none;
+        }
+        .res {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 60px 0 48px;
+        }
+      }
+      @media (max-width: 520px) {
+        .stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap">
+        <a class="logo" href="#top">ilnur<span>.dev</span></a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#stack">Stack</a>
+          <a href="#work">Case studies</a>
+          <a href="#experience">Experience</a>
+          <a href="#opensource">Open source</a>
+        </div>
+        <a class="nav-cta" href="mailto:umirbayev72@gmail.com">Hire me</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="wrap">
+        <p class="kicker">Backend Engineer · Node.js / NestJS · TypeScript</p>
+        <h1>Ilnur Umirbayev</h1>
+        <p class="role">
+          I build backends that handle real money and real scale.
+        </p>
+        <p class="lead">
+          Production <b>Node.js / NestJS</b> services for marketplace, fintech
+          and IoT platforms — payment integrations, event-driven microservices,
+          PostgreSQL performance engineering and real-time systems. Author of
+          <b>uz-pay-sdk</b>, an NPM-published SDK that unifies every major
+          payment provider in Uzbekistan behind a single API.
+        </p>
+        <div class="badges">
+          <span class="badge live"
+            ><span class="dot"></span>Available for contracts</span
+          >
+          <span class="badge">Tashkent, Uzbekistan · UTC+5</span>
+          <span class="badge">Remote worldwide</span>
+          <span class="badge">5–6h overlap with CET · 3–4h with EST</span>
+          <span class="badge">English · Russian · Uzbek</span>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="mailto:umirbayev72@gmail.com"
+            >Start a project</a
+          >
+          <a class="btn" href="#work">View case studies</a>
+          <a
+            class="btn"
+            href="https://github.com/ilnur72"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+          <a
+            class="btn"
+            href="https://linkedin.com/in/ilnur-umirbayev"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+          <a
+            class="btn"
+            href="https://www.npmjs.com/package/uz-pay-sdk"
+            target="_blank"
+            rel="noopener"
+            >NPM</a
+          >
+          <a class="btn" href="cv.pdf">Download CV</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat">
+        <b>2.5+ yrs</b><span>Production Node.js / NestJS</span>
+      </div>
+      <div class="stat">
+        <b>5 providers</b><span>Unified in one payment SDK</span>
+      </div>
+      <div class="stat">
+        <b>300K+</b><span>Products served in production</span>
+      </div>
+      <div class="stat">
+        <b>40–60%</b><span>API latency reduction delivered</span>
+      </div>
     </div>
-    <a class="nav-cta" href="mailto:umirbayev72@gmail.com">Hire me</a>
-  </div>
-</nav>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <p class="kicker">Backend Engineer · Node.js / NestJS · TypeScript</p>
-    <h1>Ilnur Umirbayev</h1>
-    <p class="role">I build backends that handle real money and real scale.</p>
-    <p class="lead">Production <b>Node.js / NestJS</b> services for marketplace, fintech and IoT platforms —
-      payment integrations, event-driven microservices, PostgreSQL performance engineering and real-time
-      systems. Author of <b>uz-pay-sdk</b>, an NPM-published SDK that unifies every major payment provider
-      in Uzbekistan behind a single API.</p>
-    <div class="badges">
-      <span class="badge live"><span class="dot"></span>Available for contracts</span>
-      <span class="badge">Tashkent, Uzbekistan · UTC+5</span>
-      <span class="badge">Remote worldwide</span>
-      <span class="badge">5–6h overlap with CET · 3–4h with EST</span>
-      <span class="badge">English · Russian · Uzbek</span>
-    </div>
-    <div class="btns">
-      <a class="btn primary" href="mailto:umirbayev72@gmail.com">Start a project</a>
-      <a class="btn" href="#work">View case studies</a>
-      <a class="btn" href="https://github.com/ilnur72" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://linkedin.com/in/ilnur-umirbayev" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://www.npmjs.com/package/uz-pay-sdk" target="_blank" rel="noopener">NPM</a>
-      <a class="btn" href="cv.pdf">Download CV</a>
-    </div>
-  </div>
-</header>
+    <section id="about">
+      <div class="wrap reveal">
+        <div class="shead">
+          <i>01</i>
+          <h2>About</h2>
+        </div>
+        <div class="about">
+          <p>
+            I am a backend engineer focused on the unglamorous parts that decide
+            whether a product survives contact with production:
+            <b
+              >correct payment flows, idempotent webhooks, queues that recover
+              from failure, indexes that keep queries fast at 300K+ rows, and
+              deployments you can trust</b
+            >.
+          </p>
+          <p>
+            Over the last two and a half years I have shipped backend systems
+            for an e-commerce marketplace (product import, catalog, search,
+            supplier integrations), an enterprise monitoring and analytics
+            platform, and an RFID retail inventory system with offline-first
+            synchronisation. My default stack is
+            <b>NestJS + TypeScript + PostgreSQL + Redis + RabbitMQ</b>,
+            containerised with Docker and shipped through CI/CD with structured
+            logging and alerting from day one.
+          </p>
+          <p>
+            I work autonomously in <b>async, distributed teams</b>: I write API
+            contracts and OpenAPI docs before code, keep decisions documented,
+            review pull requests, and communicate in writing so nobody has to
+            wait for my timezone. I am open to
+            <b>contract and long-term remote roles</b> — backend or
+            backend-heavy full-stack.
+          </p>
+        </div>
+      </div>
+    </section>
 
-<div class="stats">
-  <div class="stat"><b>2.5+ yrs</b><span>Production Node.js / NestJS</span></div>
-  <div class="stat"><b>5 providers</b><span>Unified in one payment SDK</span></div>
-  <div class="stat"><b>300K+</b><span>Products served in production</span></div>
-  <div class="stat"><b>40–60%</b><span>API latency reduction delivered</span></div>
-</div>
+    <section id="stack">
+      <div class="wrap reveal">
+        <div class="shead">
+          <i>02</i>
+          <h2>Technical stack</h2>
+        </div>
+        <div class="grid3">
+          <div class="card">
+            <h3>Core</h3>
+            <div class="tags">
+              <span class="tag">TypeScript</span><span class="tag">Node.js</span
+              ><span class="tag">NestJS</span>
+              <span class="tag">Express.js</span><span class="tag">SQL</span
+              ><span class="tag">Bash</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>API &amp; Architecture</h3>
+            <div class="tags">
+              <span class="tag">REST</span><span class="tag">GraphQL</span
+              ><span class="tag">gRPC</span> <span class="tag">WebSocket</span
+              ><span class="tag">Microservices</span
+              ><span class="tag">Event-driven</span>
+              <span class="tag">Clean architecture</span
+              ><span class="tag">SOLID</span
+              ><span class="tag">Idempotency</span>
+              <span class="tag">Webhooks</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Data &amp; Caching</h3>
+            <div class="tags">
+              <span class="tag">PostgreSQL</span
+              ><span class="tag">Indexing</span
+              ><span class="tag">EXPLAIN ANALYZE</span>
+              <span class="tag">Migrations</span><span class="tag">Redis</span
+              ><span class="tag">MongoDB</span> <span class="tag">Prisma</span
+              ><span class="tag">TypeORM</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Messaging &amp; Async</h3>
+            <div class="tags">
+              <span class="tag">RabbitMQ</span><span class="tag">BullMQ</span
+              ><span class="tag">Worker queues</span>
+              <span class="tag">DLQ &amp; retries</span
+              ><span class="tag">Cron jobs</span
+              ><span class="tag">Kafka (basic)</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>DevOps &amp; Observability</h3>
+            <div class="tags">
+              <span class="tag">Docker</span
+              ><span class="tag">Docker Compose</span
+              ><span class="tag">GitHub Actions</span>
+              <span class="tag">GitLab CI</span><span class="tag">Jenkins</span
+              ><span class="tag">Nginx</span> <span class="tag">Linux</span
+              ><span class="tag">Grafana</span
+              ><span class="tag">Prometheus</span>
+              <span class="tag">Winston</span><span class="tag">Sentry</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Quality &amp; Security</h3>
+            <div class="tags">
+              <span class="tag">Jest</span><span class="tag">Supertest</span
+              ><span class="tag">Swagger / OpenAPI</span>
+              <span class="tag">ESLint</span><span class="tag">Code review</span
+              ><span class="tag">JWT</span> <span class="tag">RBAC</span
+              ><span class="tag">OAuth 2.0</span
+              ><span class="tag">Rate limiting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="about"><div class="wrap reveal">
-  <div class="shead"><i>01</i><h2>About</h2></div>
-  <div class="about">
-    <p>I am a backend engineer focused on the unglamorous parts that decide whether a product survives
-      contact with production: <b>correct payment flows, idempotent webhooks, queues that recover from
-      failure, indexes that keep queries fast at 300K+ rows, and deployments you can trust</b>.</p>
-    <p>Over the last two and a half years I have shipped backend systems for an e-commerce marketplace
-      (product import, catalog, search, supplier integrations), an enterprise monitoring and analytics
-      platform, and an RFID retail inventory system with offline-first synchronisation. My default stack is
-      <b>NestJS + TypeScript + PostgreSQL + Redis + RabbitMQ</b>, containerised with Docker and shipped
-      through CI/CD with structured logging and alerting from day one.</p>
-    <p>I work autonomously in <b>async, distributed teams</b>: I write API contracts and OpenAPI docs before
-      code, keep decisions documented, review pull requests, and communicate in writing so nobody has to
-      wait for my timezone. I am open to <b>contract and long-term remote roles</b> — backend or
-      backend-heavy full-stack.</p>
-  </div>
-</div></section>
+    <section id="work">
+      <div class="wrap reveal">
+        <div class="shead">
+          <i>03</i>
+          <h2>Selected case studies</h2>
+        </div>
 
-<section id="stack"><div class="wrap reveal">
-  <div class="shead"><i>02</i><h2>Technical stack</h2></div>
-  <div class="grid3">
-    <div class="card"><h3>Core</h3><div class="tags">
-      <span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">NestJS</span>
-      <span class="tag">Express.js</span><span class="tag">SQL</span><span class="tag">Bash</span></div></div>
-    <div class="card"><h3>API &amp; Architecture</h3><div class="tags">
-      <span class="tag">REST</span><span class="tag">GraphQL</span><span class="tag">gRPC</span>
-      <span class="tag">WebSocket</span><span class="tag">Microservices</span><span class="tag">Event-driven</span>
-      <span class="tag">Clean architecture</span><span class="tag">SOLID</span><span class="tag">Idempotency</span>
-      <span class="tag">Webhooks</span></div></div>
-    <div class="card"><h3>Data &amp; Caching</h3><div class="tags">
-      <span class="tag">PostgreSQL</span><span class="tag">Indexing</span><span class="tag">EXPLAIN ANALYZE</span>
-      <span class="tag">Migrations</span><span class="tag">Redis</span><span class="tag">MongoDB</span>
-      <span class="tag">Prisma</span><span class="tag">TypeORM</span></div></div>
-    <div class="card"><h3>Messaging &amp; Async</h3><div class="tags">
-      <span class="tag">RabbitMQ</span><span class="tag">BullMQ</span><span class="tag">Worker queues</span>
-      <span class="tag">DLQ &amp; retries</span><span class="tag">Cron jobs</span><span class="tag">Kafka (basic)</span></div></div>
-    <div class="card"><h3>DevOps &amp; Observability</h3><div class="tags">
-      <span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">GitHub Actions</span>
-      <span class="tag">GitLab CI</span><span class="tag">Jenkins</span><span class="tag">Nginx</span>
-      <span class="tag">Linux</span><span class="tag">Grafana</span><span class="tag">Prometheus</span>
-      <span class="tag">Winston</span><span class="tag">Sentry</span></div></div>
-    <div class="card"><h3>Quality &amp; Security</h3><div class="tags">
-      <span class="tag">Jest</span><span class="tag">Supertest</span><span class="tag">Swagger / OpenAPI</span>
-      <span class="tag">ESLint</span><span class="tag">Code review</span><span class="tag">JWT</span>
-      <span class="tag">RBAC</span><span class="tag">OAuth 2.0</span><span class="tag">Rate limiting</span></div></div>
-  </div>
-</div></section>
-
-<section id="work"><div class="wrap reveal">
-  <div class="shead"><i>03</i><h2>Selected case studies</h2></div>
-
-  <article class="case">
-    <div class="case-top">
-      <div><h3>uz-pay-sdk — Unified Payment SDK for Uzbekistan</h3>
-      <p class="sub">Lead Backend Engineer &amp; Maintainer · npm i uz-pay-sdk</p></div>
-      <span class="pill">Published on NPM</span>
-    </div>
-    <div class="blk"><h4>Problem</h4>
-      <p>Every company in Uzbekistan that wants to accept payments integrates each provider separately:
-        different auth schemes, different webhook formats, different error semantics. Teams spend weeks per
-        provider and re-implement the same fragile logic in every project.</p></div>
-    <div class="blk"><h4>Architecture</h4>
-      <pre class="diagram">  your app
+        <article class="case">
+          <div class="case-top">
+            <div>
+              <h3>uz-pay-sdk — Unified Payment SDK for Uzbekistan</h3>
+              <p class="sub">
+                Lead Backend Engineer &amp; Maintainer · npm i uz-pay-sdk
+              </p>
+            </div>
+            <span class="pill">Published on NPM</span>
+          </div>
+          <div class="blk">
+            <h4>Problem</h4>
+            <p>
+              Every company in Uzbekistan that wants to accept payments
+              integrates each provider separately: different auth schemes,
+              different webhook formats, different error semantics. Teams spend
+              weeks per provider and re-implement the same fragile logic in
+              every project.
+            </p>
+          </div>
+          <div class="blk">
+            <h4>Architecture</h4>
+            <pre class="diagram">
+  your app
      │  one consistent API surface
      ▼
 ┌──────────────────────────────────────────────┐
@@ -253,42 +776,159 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
                  ▼
     normalised webhook + idempotent handler
                  ▼
-       Redis  ·  Winston (rotating logs)</pre></div>
-    <div class="blk"><h4>Key technical decisions</h4>
-      <ul class="dots">
-        <li><b>Driver / adapter pattern</b> — each provider is an isolated driver behind one interface, so a
-          new provider is added without touching consumer code.</li>
-        <li><b>Normalised webhook layer</b> with signature verification and idempotent handling, preventing
-          duplicate charge processing on provider retries.</li>
-        <li><b>Redis-backed caching and analytics</b> for transaction lookups and provider health.</li>
-        <li><b>Winston structured logging with rotation</b> so production payment failures stay traceable.</li>
-        <li><b>Full Swagger / OpenAPI documentation</b> plus Jest tests over the core payment flows.</li>
-        <li>Companion <b>React Native SDK</b> (@uz-pay/react-native-sdk) for in-app checkout.</li>
-      </ul></div>
-    <div class="blk"><h4>Result</h4>
-      <div class="res">
-        <div><b>5 → 1</b><span>Providers behind a single API</span></div>
-        <div><b>Weeks → hours</b><span>Payment integration time</span></div>
-        <div><b>v1.0.0</b><span>Published and versioned on NPM</span></div>
-      </div></div>
-    <div class="links">
-      <a href="https://www.npmjs.com/package/uz-pay-sdk" target="_blank" rel="noopener">NPM package</a>
-      <a href="https://github.com/ilnur72" target="_blank" rel="noopener">Source code</a>
-      <a href="#contact">Ask me about the design</a>
-    </div>
-  </article>
+       Redis  ·  Winston (rotating logs)</pre
+            >
+          </div>
+          <div class="blk">
+            <h4>Key technical decisions</h4>
+            <ul class="dots">
+              <li>
+                <b>Driver / adapter pattern</b> — each provider is an isolated
+                driver behind one interface, so a new provider is added without
+                touching consumer code.
+              </li>
+              <li>
+                <b>Normalised webhook layer</b> with signature verification and
+                idempotent handling, preventing duplicate charge processing on
+                provider retries.
+              </li>
+              <li>
+                <b>Redis-backed caching and analytics</b> for transaction
+                lookups and provider health.
+              </li>
+              <li>
+                <b>Winston structured logging with rotation</b> so production
+                payment failures stay traceable.
+              </li>
+              <li>
+                <b>Full Swagger / OpenAPI documentation</b> plus Jest tests over
+                the core payment flows.
+              </li>
+              <li>
+                Companion <b>React Native SDK</b> (@uz-pay/react-native-sdk) for
+                in-app checkout.
+              </li>
+            </ul>
+          </div>
+          <div class="blk">
+            <h4>Result</h4>
+            <div class="res">
+              <div><b>5 → 1</b><span>Providers behind a single API</span></div>
+              <div>
+                <b>Weeks → hours</b><span>Payment integration time</span>
+              </div>
+              <div>
+                <b>v1.0.0</b><span>Published and versioned on NPM</span>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a
+              href="https://www.npmjs.com/package/uz-pay-sdk"
+              target="_blank"
+              rel="noopener"
+              >NPM package</a
+            >
+            <a href="https://github.com/ilnur72" target="_blank" rel="noopener"
+              >Source code</a
+            >
+            <a href="#contact">Ask me about the design</a>
+          </div>
+        </article>
 
-  <article class="case">
-    <div class="case-top">
-      <div><h3>Allinsan Marketplace — Product &amp; Integration Services</h3>
-      <p class="sub">Backend Engineer · NestJS · PostgreSQL · Redis · RabbitMQ · Docker</p></div>
-      <span class="pill">300K+ products</span>
-    </div>
-    <div class="blk"><h4>Problem</h4>
-      <p>A growing marketplace needed to import and synchronise hundreds of thousands of supplier products
-        without blocking the API, and to keep catalog search fast as the dataset multiplied.</p></div>
-    <div class="blk"><h4>Architecture</h4>
-      <pre class="diagram"> Taobao / supplier APIs
+        <article class="case">
+          <div class="case-top">
+            <div>
+              <h3>dbtx-isolation — ORM-Agnostic Test Database</h3>
+              <p class="sub">
+                Published on NPM · TypeScript · PostgreSQL · Vitest
+              </p>
+            </div>
+            <span class="pill">Open source</span>
+          </div>
+          <div class="blk">
+            <h4>Problem</h4>
+            <p>
+              Every test suite that touches PostgreSQL needs a clean, isolated
+              database state. The usual patterns rely on hooks, helpers, or
+              app-level changes — all of which are brittle and slow in
+              real-world projects.
+            </p>
+          </div>
+          <div class="blk">
+            <h4>What it does</h4>
+            <ul class="dots">
+              <li>
+                <b>ORM-agnostic by design</b> — works with Prisma, Drizzle,
+                Kysely, Knex, TypeORM, Sequelize and MikroORM with a thin Vitest
+                setup.
+              </li>
+              <li>
+                <b>Two isolation modes</b> — transaction rollback for speed and
+                database-level templating for DDL-heavy suites.
+              </li>
+              <li>
+                <b>Deterministic time handling</b> by freezing
+                <code>now()</code> at transaction start, making time-based
+                assertions stable.
+              </li>
+              <li>
+                <b>Nested transaction support</b> through savepoints so code
+                under test can open its own transactions without breaking
+                isolation.
+              </li>
+              <li>
+                <b>PG driver interception</b> means each test gets a clean
+                PostgreSQL state without modifying app code or adding test-only
+                hooks.
+              </li>
+            </ul>
+          </div>
+          <div class="blk">
+            <h4>Result</h4>
+            <div class="res">
+              <div><b>1 package</b><span>One postgres test wrapper</span></div>
+              <div><b>ORM agnostic</b><span>Works across major ORMs</span></div>
+              <div><b>NPM</b><span>Published and ready to use</span></div>
+            </div>
+          </div>
+          <div class="links">
+            <a
+              href="https://www.npmjs.com/package/dbtx-isolation"
+              target="_blank"
+              rel="noopener"
+              >NPM package</a
+            >
+            <a href="https://github.com/ilnur72" target="_blank" rel="noopener"
+              >Source code</a
+            >
+            <a href="#contact">Ask for implementation notes</a>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-top">
+            <div>
+              <h3>Allinsan Marketplace — Product &amp; Integration Services</h3>
+              <p class="sub">
+                Backend Engineer · NestJS · PostgreSQL · Redis · RabbitMQ ·
+                Docker
+              </p>
+            </div>
+            <span class="pill">300K+ products</span>
+          </div>
+          <div class="blk">
+            <h4>Problem</h4>
+            <p>
+              A growing marketplace needed to import and synchronise hundreds of
+              thousands of supplier products without blocking the API, and to
+              keep catalog search fast as the dataset multiplied.
+            </p>
+          </div>
+          <div class="blk">
+            <h4>Architecture</h4>
+            <pre class="diagram">
+ Taobao / supplier APIs
         │
         ▼
  ┌─────────────┐   publish    ┌──────────────┐   consume   ┌──────────────┐
@@ -297,50 +937,100 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
                               └──────────────┘             │ media, price │
                                                            └──────┬───────┘
    catalog / search svc ◀── Redis cache ◀── PostgreSQL ◀──────────┘
-          (300K+ SKU, composite indexes)</pre></div>
-    <div class="blk"><h4>What I did</h4>
-      <ul class="dots">
-        <li>Built <b>microservices</b> for product import, synchronisation, search and catalog operations.</li>
-        <li>Integrated the <b>Taobao API</b> with automatic job processing and a queue-based pipeline,
-          replacing manual data entry with unattended imports.</li>
-        <li>Designed <b>RabbitMQ event pipelines</b> with retry and dead-letter strategies so one failing
-          supplier never blocks the rest of the catalog.</li>
-        <li>Designed and tuned <b>PostgreSQL schemas and indexes for a 300K+ product catalog</b>, keeping
-          filter and category queries fast under load.</li>
-        <li>Containerised all services with <b>Docker</b> and standardised <b>CI/CD</b>, improving deployment
-          reliability and release cadence.</li>
-        <li>Added <b>monitoring, structured logging and error tracking</b>, cutting time-to-detect on
-          production faults.</li>
-      </ul></div>
-  </article>
+          (300K+ SKU, composite indexes)</pre
+            >
+          </div>
+          <div class="blk">
+            <h4>What I did</h4>
+            <ul class="dots">
+              <li>
+                Built <b>microservices</b> for product import, synchronisation,
+                search and catalog operations.
+              </li>
+              <li>
+                Integrated the <b>Taobao API</b> with automatic job processing
+                and a queue-based pipeline, replacing manual data entry with
+                unattended imports.
+              </li>
+              <li>
+                Designed <b>RabbitMQ event pipelines</b> with retry and
+                dead-letter strategies so one failing supplier never blocks the
+                rest of the catalog.
+              </li>
+              <li>
+                Designed and tuned
+                <b>PostgreSQL schemas and indexes for a 300K+ product catalog</b
+                >, keeping filter and category queries fast under load.
+              </li>
+              <li>
+                Containerised all services with <b>Docker</b> and standardised
+                <b>CI/CD</b>, improving deployment reliability and release
+                cadence.
+              </li>
+              <li>
+                Added <b>monitoring, structured logging and error tracking</b>,
+                cutting time-to-detect on production faults.
+              </li>
+            </ul>
+          </div>
+        </article>
 
-  <article class="case">
-    <div class="case-top">
-      <div><h3>RIDO — RFID Retail Inventory Backend</h3>
-      <p class="sub">Backend Engineer · NestJS · PostgreSQL · Redis · RBAC · ERP integration</p></div>
-      <span class="pill">2,000+ EPC events / request</span>
-    </div>
-    <div class="blk"><h4>Problem</h4>
-      <p>Retail staff scan RFID tags in warehouses with unreliable connectivity. The backend had to ingest
-        thousands of tag reads per request, survive offline periods without creating duplicate stock
-        records, and stay auditable for compliance.</p></div>
-    <div class="blk"><h4>What I built</h4>
-      <ul class="dots">
-        <li><b>Mass EPC processing</b> pipeline handling 2,000+ tag events per request with batched writes
-          and deduplication.</li>
-        <li><b>Offline / online scan sessions</b> with deduplication and idempotent replay, so scans recorded
-          without network reconcile cleanly on reconnect.</li>
-        <li><b>Zonal inventory logic</b> across store floor, stockroom and reserve, giving operations
-          real-time stock accuracy instead of manual reconciliation.</li>
-        <li><b>Full audit logging and activity tracking</b> over inventory mutations for compliance and
-          dispute resolution.</li>
-        <li><b>RBAC-secured REST API</b> and admin-panel backend, documented in Swagger for parallel mobile
-          and web delivery.</li>
-        <li><b>Two-way ERP synchronisation</b> via CSV, Excel and REST adapters, automating a previously
-          manual data exchange.</li>
-      </ul></div>
-  </article>
+        <article class="case">
+          <div class="case-top">
+            <div>
+              <h3>RIDO — RFID Retail Inventory Backend</h3>
+              <p class="sub">
+                Backend Engineer · NestJS · PostgreSQL · Redis · RBAC · ERP
+                integration
+              </p>
+            </div>
+            <span class="pill">2,000+ EPC events / request</span>
+          </div>
+          <div class="blk">
+            <h4>Problem</h4>
+            <p>
+              Retail staff scan RFID tags in warehouses with unreliable
+              connectivity. The backend had to ingest thousands of tag reads per
+              request, survive offline periods without creating duplicate stock
+              records, and stay auditable for compliance.
+            </p>
+          </div>
+          <div class="blk">
+            <h4>What I built</h4>
+            <ul class="dots">
+              <li>
+                <b>Mass EPC processing</b> pipeline handling 2,000+ tag events
+                per request with batched writes and deduplication.
+              </li>
+              <li>
+                <b>Offline / online scan sessions</b> with deduplication and
+                idempotent replay, so scans recorded without network reconcile
+                cleanly on reconnect.
+              </li>
+              <li>
+                <b>Zonal inventory logic</b> across store floor, stockroom and
+                reserve, giving operations real-time stock accuracy instead of
+                manual reconciliation.
+              </li>
+              <li>
+                <b>Full audit logging and activity tracking</b> over inventory
+                mutations for compliance and dispute resolution.
+              </li>
+              <li>
+                <b>RBAC-secured REST API</b> and admin-panel backend, documented
+                in Swagger for parallel mobile and web delivery.
+              </li>
+              <li>
+                <b>Two-way ERP synchronisation</b> via CSV, Excel and REST
+                adapters, automating a previously manual data exchange.
+              </li>
+            </ul>
+          </div>
+        </article>
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
   <article class="case">
     <div class="case-top">
       <div><h3>TMK — Enterprise Operations Intelligence Platform</h3>
@@ -363,91 +1053,237 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
       </ul></div>
   </article>
 </div></section>
+=======
+>>>>>>> 6c0b2e1 (Update)
+        <article class="case">
+          <div class="case-top">
+            <div>
+              <h3>TMK — Real-Time Monitoring &amp; Analytics Platform</h3>
+              <p class="sub">
+                Full-Stack Engineer · NestJS · React · WebSocket · PostgreSQL ·
+                Grafana
+              </p>
+            </div>
+            <span class="pill">Real-time</span>
+          </div>
+          <div class="blk">
+            <h4>What I built</h4>
+            <ul class="dots">
+              <li>
+                <b>WebSocket-driven dashboard</b> streaming live server metrics,
+                logs and alerts — replacing polling and cutting client network
+                requests dramatically.
+              </li>
+              <li>
+                <b>Data collectors and aggregation pipelines</b> with rollup
+                tables, so dashboards read pre-aggregated data instead of
+                scanning raw metrics.
+              </li>
+              <li>
+                <b>Threshold alerting correlated with log streams</b>, reducing
+                mean incident response time.
+              </li>
+              <li>
+                <b>Redis caching and composite PostgreSQL indexes</b> that
+                reduced average API response time by <b>40–60%</b> across the
+                platform.
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+<<<<<<< HEAD
+=======
+>>>>>>> 7c456f7 (Update)
+>>>>>>> 6c0b2e1 (Update)
 
-<section id="experience"><div class="wrap reveal">
-  <div class="shead"><i>04</i><h2>Experience</h2></div>
-  <div class="tl">
-    <div class="job">
-      <p class="when">Oct 2025 — Present · Contract</p>
-      <h3>Backend Engineer (Node.js / NestJS)</h3>
-      <p class="co"><b>RIDO / RFID Retail</b> · Tashkent · Remote</p>
-      <ul class="dots">
-        <li>Owned the backend for an RFID inventory platform: EPC tag management, scan sessions, zonal stock
-          control, audit logging and ERP integration.</li>
-        <li>Delivered mass EPC processing of 2,000+ events per request and offline-first synchronisation
-          with deduplication.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <p class="when">Nov 2024 — Present · Part-time contract</p>
-      <h3>Full-Stack Engineer (NestJS · React)</h3>
-      <p class="co"><b>Burgut Soft MCHJ</b> · Tashkent</p>
-      <ul class="dots">
-        <li>Reduced average API response time <b>40–60%</b> via Redis caching, query optimisation and
-          PostgreSQL indexing strategies.</li>
-        <li>Designed schemas and indexes for complex reporting workloads; built WebSocket real-time modules
-          and MapLibre geolocation features.</li>
-        <li>Automated deployments with CI/CD pipelines, improving release frequency and reliability.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <p class="when">Feb 2024 — Present · Long-term contract, fully remote</p>
-      <h3>Backend Engineer (Node.js / NestJS)</h3>
-      <p class="co"><b>Allinsan Marketplace</b> · Tashkent · Remote</p>
-      <ul class="dots">
-        <li>Built microservices for product import, synchronisation, search and catalog serving
-          <b>300K+ products</b>.</li>
-        <li>Integrated the Taobao API with queue-based job processing; designed RabbitMQ pipelines with
-          retry and DLQ handling.</li>
-        <li>Improved stability and deployment flow with Docker + CI/CD, monitoring, logging and error
-          tracking.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <p class="when">Sep 2022 — Expected 2026</p>
-      <h3>B.Sc. Software Engineering</h3>
-      <p class="co"><b>Tashkent University of Information Technologies (TUIT)</b></p>
-      <ul class="dots">
-        <li>Coursework: data structures &amp; algorithms, databases, operating systems, computer networks,
-          software architecture.</li>
-      </ul>
-    </div>
-  </div>
-</div></section>
+    <section id="experience">
+      <div class="wrap reveal">
+        <div class="shead">
+          <i>04</i>
+          <h2>Experience</h2>
+        </div>
+        <div class="tl">
+          <div class="job">
+            <p class="when">Oct 2025 — Present · Contract</p>
+            <h3>Backend Engineer (Node.js / NestJS)</h3>
+            <p class="co"><b>RIDO / RFID Retail</b> · Tashkent · Remote</p>
+            <ul class="dots">
+              <li>
+                Owned the backend for an RFID inventory platform: EPC tag
+                management, scan sessions, zonal stock control, audit logging
+                and ERP integration.
+              </li>
+              <li>
+                Delivered mass EPC processing of 2,000+ events per request and
+                offline-first synchronisation with deduplication.
+              </li>
+            </ul>
+          </div>
+          <div class="job">
+            <p class="when">Nov 2024 — Present · Part-time contract</p>
+            <h3>Full-Stack Engineer (NestJS · React)</h3>
+            <p class="co"><b>Burgut Soft MCHJ</b> · Tashkent</p>
+            <ul class="dots">
+              <li>
+                Reduced average API response time <b>40–60%</b> via Redis
+                caching, query optimisation and PostgreSQL indexing strategies.
+              </li>
+              <li>
+                Designed schemas and indexes for complex reporting workloads;
+                built WebSocket real-time modules and MapLibre geolocation
+                features.
+              </li>
+              <li>
+                Automated deployments with CI/CD pipelines, improving release
+                frequency and reliability.
+              </li>
+            </ul>
+          </div>
+          <div class="job">
+            <p class="when">
+              Feb 2024 — Present · Long-term contract, fully remote
+            </p>
+            <h3>Backend Engineer (Node.js / NestJS)</h3>
+            <p class="co"><b>Allinsan Marketplace</b> · Tashkent · Remote</p>
+            <ul class="dots">
+              <li>
+                Built microservices for product import, synchronisation, search
+                and catalog serving <b>300K+ products</b>.
+              </li>
+              <li>
+                Integrated the Taobao API with queue-based job processing;
+                designed RabbitMQ pipelines with retry and DLQ handling.
+              </li>
+              <li>
+                Improved stability and deployment flow with Docker + CI/CD,
+                monitoring, logging and error tracking.
+              </li>
+            </ul>
+          </div>
+          <div class="job">
+            <p class="when">Sep 2022 — Expected 2026</p>
+            <h3>B.Sc. Software Engineering</h3>
+            <p class="co">
+              <b>Tashkent University of Information Technologies (TUIT)</b>
+            </p>
+            <ul class="dots">
+              <li>
+                Coursework: data structures &amp; algorithms, databases,
+                operating systems, computer networks, software architecture.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="opensource"><div class="wrap reveal">
-  <div class="shead"><i>05</i><h2>Open source &amp; writing</h2></div>
-  <div class="grid3">
-    <div class="card"><h3>uz-pay-sdk</h3>
-      <p>Unified payment SDK for Uzbekistan — 5 providers, one API, webhooks, Redis analytics, OpenAPI
-        docs. Published on NPM.</p>
-      <div class="links"><a href="https://www.npmjs.com/package/uz-pay-sdk" target="_blank" rel="noopener">npm</a></div></div>
-    <div class="card"><h3>@uz-pay/react-native-sdk</h3>
-      <p>Mobile companion SDK bringing the same unified checkout flow to React Native apps.</p>
-      <div class="links"><a href="https://github.com/ilnur72" target="_blank" rel="noopener">GitHub</a></div></div>
-    <div class="card"><h3>Writing</h3>
-      <p>Notes on payment architecture, NestJS performance and PostgreSQL tuning — including the driver
-        pattern behind uz-pay-sdk and a Redis caching playbook.</p>
-      <div class="links"><a href="#contact">Ask for drafts</a></div></div>
-  </div>
-</div></section>
+    <section id="opensource">
+      <div class="wrap reveal">
+        <div class="shead">
+          <i>05</i>
+          <h2>Open source &amp; writing</h2>
+        </div>
+        <div class="grid3">
+          <div class="card">
+            <h3>dbtx-isolation</h3>
+            <p>
+              ORM-agnostic PostgreSQL isolation utility for tests: clean
+              database state, transactional rollback, templated schema setup and
+              deterministic time handling.
+            </p>
+            <div class="links">
+              <a
+                href="https://www.npmjs.com/package/dbtx-isolation"
+                target="_blank"
+                rel="noopener"
+                >npm</a
+              >
+            </div>
+          </div>
+          <div class="card">
+            <h3>uz-pay-sdk</h3>
+            <p>
+              Unified payment SDK for Uzbekistan — 5 providers, one API,
+              webhooks, Redis analytics, OpenAPI docs. Published on NPM.
+            </p>
+            <div class="links">
+              <a
+                href="https://www.npmjs.com/package/uz-pay-sdk"
+                target="_blank"
+                rel="noopener"
+                >npm</a
+              >
+            </div>
+          </div>
+          <div class="card">
+            <h3>@uz-pay/react-native-sdk</h3>
+            <p>
+              Mobile companion SDK bringing the same unified checkout flow to
+              React Native apps.
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/ilnur72"
+                target="_blank"
+                rel="noopener"
+                >GitHub</a
+              >
+            </div>
+          </div>
+          <div class="card">
+            <h3>Writing</h3>
+            <p>
+              Notes on payment architecture, NestJS performance and PostgreSQL
+              tuning — including the driver pattern behind uz-pay-sdk and a
+              Redis caching playbook.
+            </p>
+            <div class="links"><a href="#contact">Ask for drafts</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="contact" id="contact"><div class="wrap reveal">
-  <h2>Let us build something that stays up.</h2>
-  <p>Available for remote backend contracts — payment integrations, microservices, API performance work
-    and NestJS platform builds.</p>
-  <div class="btns" style="justify-content:center">
-    <a class="btn primary" href="mailto:umirbayev72@gmail.com">umirbayev72@gmail.com</a>
-    <a class="btn" href="https://linkedin.com/in/ilnur-umirbayev" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://github.com/ilnur72" target="_blank" rel="noopener">GitHub</a>
-  </div>
-  <div class="cinfo" style="margin-top:22px">
-    <span class="badge">Tashkent · UTC+5</span>
-    <span class="badge">+998 91 371 0939</span>
-    <span class="badge live"><span class="dot"></span>Replies within 24h</span>
-  </div>
-</div></section>
+    <section class="contact" id="contact">
+      <div class="wrap reveal">
+        <h2>Let us build something that stays up.</h2>
+        <p>
+          Available for remote backend contracts — payment integrations,
+          microservices, API performance work and NestJS platform builds.
+        </p>
+        <div class="btns" style="justify-content: center">
+          <a class="btn primary" href="mailto:umirbayev72@gmail.com"
+            >umirbayev72@gmail.com</a
+          >
+          <a
+            class="btn"
+            href="https://linkedin.com/in/ilnur-umirbayev"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+          <a
+            class="btn"
+            href="https://github.com/ilnur72"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+        </div>
+        <div class="cinfo" style="margin-top: 22px">
+          <span class="badge">Tashkent · UTC+5</span>
+          <span class="badge">+998 91 371 0939</span>
+          <span class="badge live"
+            ><span class="dot"></span>Replies within 24h</span
+          >
+        </div>
+      </div>
+    </section>
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
 <div class="wrap"><footer>
   <span>© 2026 Ilnur Umirbayev — Node.js / NestJS Backend Engineer</span>
   <span class="mono">Plain HTML &amp; CSS · single file · no build step</span>
@@ -461,4 +1297,51 @@ const spy=new IntersectionObserver((es)=>{for(const e of es){if(!e.isIntersectin
 secs.forEach(s=>spy.observe(s));
 </script>
 </body>
+=======
+>>>>>>> 6c0b2e1 (Update)
+    <div class="wrap">
+      <footer>
+        <span>© 2026 Ilnur Umirbayev — Node.js / NestJS Backend Engineer</span>
+        <span class="mono"
+          >Plain HTML &amp; CSS · single file · no build step</span
+        >
+      </footer>
+    </div>
+    <script>
+      const io = new IntersectionObserver(
+        (es) => {
+          for (const e of es) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+      const links = [...document.querySelectorAll(".nav-links a")];
+      const secs = links
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+      const spy = new IntersectionObserver(
+        (es) => {
+          for (const e of es) {
+            if (!e.isIntersecting) continue;
+            links.forEach((a) => a.classList.remove("on"));
+            const on = links.find(
+              (a) => a.getAttribute("href") === "#" + e.target.id,
+            );
+            if (on) on.classList.add("on");
+          }
+        },
+        { rootMargin: "-45% 0px -50% 0px" },
+      );
+      secs.forEach((s) => spy.observe(s));
+    </script>
+  </body>
+<<<<<<< HEAD
+=======
+>>>>>>> 7c456f7 (Update)
+>>>>>>> 6c0b2e1 (Update)
 </html>
